@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Beyond BSA: mechanistic model of ion trapping and tumor perfusion"
+type: software
+version: "1.0.0"
+date-released: "2026-11-30"
+license: MIT
+authors:
+  - family-names: "Alfarouk"
+    given-names: "Khalid Omer"
+    affiliation: "Alfarouk Biomedical Research LLC, Valdosta, GA, USA; Zamzam University College, Khartoum, Sudan"
+abstract: >-
+  Python code and an interactive web page that reproduce the mechanistic model
+  (body-size drift, ion trapping, Krogh-cylinder perfusion, Monte Carlo
+  simulation) in the manuscript "Beyond BSA: A Four-Dimensional Framework for
+  Chemotherapy Selection and Delivery in Advanced Cancer". Research illustration
+  only; not for clinical use.
+keywords:
+  - chemotherapy dosing
+  - body surface area
+  - ion trapping
+  - tumor extracellular pH
+  - drug penetration
