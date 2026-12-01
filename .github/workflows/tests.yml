@@ -1,0 +1,25 @@
+name: Tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run test suite
+        run: python tests.py
+      - name: Regenerate results and figures
+        run: python model.py
+      - name: Fail if numeric results drift from the committed file
+        run: git diff --exit-code -- results.json
+      - name: Confirm figures were (re)produced
+        run: |
+          test -s figures/fig_model.png
+          test -s figures/fig_mc.png
+          # Figure bytes can legitimately differ by OS/font-rendering version,
+          # so only results.json is required to match byte-for-byte above.
