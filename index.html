@@ -16,8 +16,7 @@
     <h1>Beyond BSA: a mechanistic model of ion trapping and tumor perfusion</h1>
     <p class="tagline">An interactive companion to the manuscript by Khalid Omer Alfarouk. Move the sliders to see how tumor pH and perfusion change the dose a weak-base or weak-acid drug would need to reach a reference level of exposure — and compare that against a safety ceiling you set.</p>
     <p class="linkrow">
-      <a href="#" data-fill="manuscript">Read the manuscript</a>
-      <a href="#" data-fill="repo">View the source code</a>
+      <a href="https://github.com/OA-1954/BSA">View the source code</a>
       <a href="CITATION.cff">Cite this tool</a>
     </p>
     <div class="caution" role="note">
@@ -80,7 +79,7 @@
   <div class="article">
     <section aria-labelledby="h-pH">
       <h2 id="h-pH">Exposure factor against extracellular pH, by drug</h2>
-      <p>f<sub>pH</sub> is the ion-trapping ratio in the tumor divided by the same ratio at the reference pH (7.4/7.2). Weak-base drugs (doxorubicin, mitoxantrone) lose exposure as the tumor acidifies; the weak acid chlorambucil gains exposure; the non-ionizable comparator loses little.</p>
+      <p>f<sub>pH</sub> is the ion-trapping ratio in the tumor divided by the same ratio at the reference pH (7.4/7.2). Weak-base drugs (doxorubicin, mitoxantrone) lose exposure as the tumor acidifies; the weak acids chlorambucil (pKa 5.8) and 5-fluorouracil (pKa 7.6) gain predicted exposure, 5-fluorouracil much less so. The model failed its published-data check for 5-fluorouracil (see Assumptions).</p>
       <svg id="chart-ph" viewBox="0 0 520 320" role="img" aria-label="pH exposure factor for each drug against extracellular pH"></svg>
     </section>
 
@@ -101,14 +100,14 @@
       <h2 id="h-eq">Equations and assumptions</h2>
       <p><b>Ion trapping.</b> Weak base: R = (1 + 10<sup>pKa−pHi</sup>) / (1 + 10<sup>pKa−pHe</sup>). Weak acid: R = (1 + 10<sup>pHi−pKa</sup>) / (1 + 10<sup>pHe−pKa</sup>). f<sub>pH</sub> is R in the tumor divided by R at the reference pH.</p>
       <p><b>Perfusion.</b> Concentration falls as exp[−ln2 · (r − r<sub>v</sub>) / L<sub>½</sub>] outward from a vessel of radius 5 µm; f<sub>perf</sub> is the area-weighted mean of that profile over a Krogh cylinder, divided by the same quantity at the reference tissue radius.</p>
-      <p><b>Assumptions.</b> Only the uncharged form of the drug crosses the membrane; the system is at steady state; the doxorubicin penetration half-distance (Primeau et al. 2005) is applied to every drug; the model omits transporters, protein binding and interstitial fluid pressure. Checked against published data, it reproduced the direction and approximate size of pH effects on doxorubicin and chlorambucil, but overestimated the chlorambucil effect and failed for 5-fluorouracil — see the manuscript's Results and Limitations.</p>
+      <p><b>Assumptions.</b> Only the uncharged form of the drug crosses the membrane; the system is at steady state; the doxorubicin penetration half-distance (Primeau et al. 2005) is applied to every drug; the model omits transporters, protein binding and interstitial fluid pressure. Checked against published MCF-7 data, it closely matched the effect of pH on doxorubicin uptake, predicted the direction but overestimated the size of the effect on chlorambucil potency, and failed for 5-fluorouracil — see the manuscript's Results and Limitations.</p>
       <p class="note">pKa values: doxorubicin and daunorubicin 8.30, epirubicin 8.1, mitoxantrone 7.9 (range 7.6–8.2), chlorambucil 5.8, 5-fluorouracil 7.6 (Wojtkowiak et al. 2011, <i>Mol Pharm</i> 8:2032; Mahoney et al. 2003, <i>Biochem Pharmacol</i> 66:1207).</p>
     </section>
   </div>
 </main>
 
 <footer class="wrap">
-  <p>Code, manuscript and a DOI for citation: see the repository <a href="#" data-fill="repo">README</a>. Licensed under MIT. This page runs entirely in your browser, makes no network requests, and stores nothing.</p>
+  <p>Source code and documentation: see the repository <a href="https://github.com/OA-1954/BSA#readme">README</a>. Licensed under MIT. This page runs entirely in your browser, makes no network requests, and stores nothing.</p>
 </footer>
 
 <script src="app.js" defer></script>
